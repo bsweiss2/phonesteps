@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>PhoneSteps</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="PhoneSteps app">
+      <section class="screen active" id="home-screen" aria-labelledby="home-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h1 id="home-title">PhoneSteps</h1>
+          </div>
+          <button class="icon-button" id="text-size-button" type="button" aria-label="Toggle larger text">
+            Aa
+          </button>
+        </header>
+
+        <article class="today-panel" id="today-card">
+          <p class="lesson-count" id="daily-label">Daily skill</p>
+          <h2 id="daily-title">How to send a photo in a text</h2>
+          <p id="daily-summary">
+            Learn how to choose a photo and send it to someone in Messages.
+          </p>
+          <div class="today-actions">
+            <button class="primary-button" id="start-daily-button" type="button">Start Lesson</button>
+            <button class="secondary-button" id="save-daily-button" type="button">Save</button>
+          </div>
+        </article>
+
+        <section class="progress-strip" aria-label="Progress">
+          <div>
+            <strong id="complete-count">0</strong>
+            <span>completed</span>
+          </div>
+          <div>
+            <strong id="favorite-count">0</strong>
+            <span>saved</span>
+          </div>
+          <div>
+            <strong id="streak-count">0</strong>
+            <span>day streak</span>
+          </div>
+        </section>
+
+        <section class="quick-section" aria-labelledby="quick-title">
+          <div class="section-heading">
+            <h2 id="quick-title">Quick Practice</h2>
+            <button class="text-button" id="random-lesson-button" type="button">Surprise me</button>
+          </div>
+          <div class="practice-grid">
+            <button class="practice-tile" data-lesson-id="voice-text" type="button">
+              <span class="tile-icon">Mic</span>
+              <span>Use voice-to-text</span>
+            </button>
+            <button class="practice-tile" data-lesson-id="scam-text" type="button">
+              <span class="tile-icon">Safe</span>
+              <span>Spot a scam text</span>
+            </button>
+            <button class="practice-tile" data-lesson-id="maps" type="button">
+              <span class="tile-icon">Map</span>
+              <span>Use Google Maps</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" id="lessons-screen" aria-labelledby="lessons-title">
+        <header class="topbar compact">
+          <div>
+            <p class="eyebrow">Library</p>
+            <h1 id="lessons-title">Lessons</h1>
+          </div>
+        </header>
+
+        <label class="search-box">
+          <span>Search lessons</span>
+          <input id="lesson-search" type="search" placeholder="Try FaceTime, Uber, scam..." autocomplete="off" />
+        </label>
+
+        <div class="filter-row" id="category-filter" aria-label="Lesson categories"></div>
+        <div class="lesson-list" id="lesson-list"></div>
+      </section>
+
+      <section class="screen" id="lesson-screen" aria-labelledby="lesson-title">
+        <header class="topbar compact">
+          <button class="icon-button" id="back-button" type="button" aria-label="Go back">Back</button>
+          <button class="icon-button" id="favorite-button" type="button" aria-label="Save lesson">Save</button>
+        </header>
+
+        <article class="lesson-detail">
+          <p class="eyebrow" id="lesson-category">Communication</p>
+          <h1 id="lesson-title">Lesson title</h1>
+          <p class="lesson-intro" id="lesson-intro">Lesson intro</p>
+
+          <div class="mode-tabs" aria-label="Lesson mode">
+            <button class="mode-tab active" data-mode="watch" type="button">Watch</button>
+            <button class="mode-tab" data-mode="practice" type="button">Practice</button>
+            <button class="mode-tab" data-mode="real" type="button">Try for real</button>
+          </div>
+
+          <section class="why-box" aria-labelledby="why-title">
+            <h2 id="why-title">Why this helps</h2>
+            <p id="lesson-why"></p>
+          </section>
+
+          <section class="lesson-mode active" id="watch-mode" aria-labelledby="watch-title">
+            <div class="demo-panel">
+              <div class="demo-phone" aria-hidden="true">
+                <div class="demo-notch"></div>
+                <div class="demo-bubble one"></div>
+                <div class="demo-bubble two"></div>
+                <div class="demo-photo"></div>
+                <div class="demo-send">Send</div>
+              </div>
+              <div>
+                <h2 id="watch-title">Watch first</h2>
+                <p id="watch-text">A short walkthrough shows the taps before you practice.</p>
+                <button class="secondary-button full" id="watch-next-button" type="button">Start Practice</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="lesson-mode" id="practice-mode" aria-labelledby="practice-title">
+            <h2 id="practice-title">Practice on a fake iPhone</h2>
+            <p class="practice-instruction" id="practice-instruction">Tap the highlighted item.</p>
+            <div class="simulator-shell" id="simulator-shell"></div>
+            <div class="practice-controls">
+              <button class="secondary-button" id="practice-reset-button" type="button">Start Over</button>
+              <button class="primary-button" id="practice-skip-button" type="button">Next Step</button>
+            </div>
+          </section>
+
+          <section class="lesson-mode" id="real-mode" aria-labelledby="steps-title">
+            <h2 id="steps-title">Steps</h2>
+            <ol class="step-list" id="step-list"></ol>
+
+            <section class="practice-box" aria-labelledby="real-title">
+              <h2 id="real-title">Try it on your phone</h2>
+              <p id="practice-text"></p>
+              <div class="result-actions">
+                <button class="primary-button full" id="complete-lesson-button" type="button">I did it</button>
+                <button class="secondary-button full" id="need-help-button" type="button">I need help</button>
+              </div>
+              <p class="success-note" id="success-note" hidden>Great job. This lesson is now marked complete.</p>
+              <p class="help-note" id="help-note" hidden>That is okay. Save this lesson and ask someone you trust to practice it with you.</p>
+            </section>
+          </section>
+        </article>
+      </section>
+
+      <section class="screen" id="saved-screen" aria-labelledby="saved-title">
+        <header class="topbar compact">
+          <div>
+            <p class="eyebrow">Your list</p>
+            <h1 id="saved-title">Saved</h1>
+          </div>
+        </header>
+        <div class="lesson-list" id="saved-list"></div>
+      </section>
+
+      <section class="screen" id="progress-screen" aria-labelledby="progress-title">
+        <header class="topbar compact">
+          <div>
+            <p class="eyebrow">Progress</p>
+            <h1 id="progress-title">Great work</h1>
+          </div>
+        </header>
+
+        <section class="progress-hero">
+          <strong id="progress-total">0</strong>
+          <span>lessons completed</span>
+        </section>
+
+        <section class="settings-panel" aria-labelledby="settings-title">
+          <h2 id="settings-title">Comfort Settings</h2>
+          <label class="setting-row">
+            <span>Larger text</span>
+            <input id="large-text-toggle" type="checkbox" />
+          </label>
+          <label class="setting-row">
+            <span>Reduce motion</span>
+            <input id="motion-toggle" type="checkbox" />
+          </label>
+        </section>
+
+        <section aria-labelledby="completed-title">
+          <h2 id="completed-title">Completed lessons</h2>
+          <div class="lesson-list" id="completed-list"></div>
+        </section>
+      </section>
+
+      <nav class="tabbar" aria-label="Main navigation">
+        <button class="tab active" data-screen="home-screen" type="button">
+          <span>Home</span>
+        </button>
+        <button class="tab" data-screen="lessons-screen" type="button">
+          <span>Lessons</span>
+        </button>
+        <button class="tab" data-screen="saved-screen" type="button">
+          <span>Saved</span>
+        </button>
+        <button class="tab" data-screen="progress-screen" type="button">
+          <span>Progress</span>
+        </button>
+      </nav>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

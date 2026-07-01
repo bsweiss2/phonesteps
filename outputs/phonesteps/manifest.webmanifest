@@ -1,0 +1,10 @@
+{
+  "name": "PhoneSteps",
+  "short_name": "PhoneSteps",
+  "description": "One simple smartphone skill a day for older adults.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#1c7c6e",
+  "icons": []
+}
